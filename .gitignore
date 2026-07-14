@@ -12,3 +12,4 @@ cache_*.html
 # Credentials
 .env
 *.token
+.codex-plugin/

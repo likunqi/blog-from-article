@@ -1,4 +1,4 @@
----
+﻿---
 name: blog-from-article
 description: "将文章或网页链接改写为技术博客，自动上传图片到图床并同步到 Notion 博客数据库。触发词：改写文章/发布博客/整理成博客/转成博客发到Notion。适用于 GitHub README、项目文档、教程、网页内容等。注意改写流程涉及写作风格、图片处理、Notion API 编码三大块，详细步骤见 SKILL.md 正文。"
 ---
@@ -66,7 +66,9 @@ description: "将文章或网页链接改写为技术博客，自动上传图片
 
 ## 二、改写文章
 
-写作风格和排版规范详见 [references/writing-style.md](references/writing-style.md) 和 [references/blog-writing-prompt.md](references/blog-writing-prompt.md)。
+写作风格和排版规范详见 
+[references/writing-style.md](references/writing-style.md) 和 
+[references/blog-writing-prompt.md](references/blog-writing-prompt.md)。
 
 ### 核心原则
 
@@ -141,6 +143,7 @@ if (.StatusCode -ne 200) { throw "图片不可访问: " }
 
 1. **双斜杠问题**：$result[0].src 返回的路径以 / 开头（如 /file/xxx.png），拼接 URL 时必须去掉开头的 /，否则变成 https://likunqi.top//file/xxx.png，图片无法加载
 2. **上传后替换**：文章中的所有图片引用替换为上传后的最终 URL
+3. **封面图**：第一张图片的上传 URL 要单独保存为 $coverImageUrl，后续用作 Notion 页面封面（cover）
 
 ---
 
@@ -231,6 +234,26 @@ Notion API 单次最多创建 100 个 children blocks。发布前检查 blocks �
 
 `powershell
 .UploadData("https://api.notion.com/v1/blocks//children", "PATCH", )
+
+### 4.4 设置封面图
+
+Notion 页面支持设置封面图（cover），在创建页面时直接将第一张内容图片设为封面：
+
+在 page 创建请求的顶层添加 cover 字段：
+
+`json
+{
+  "parent": {"database_id": "34c6a5fa-4984-825b-a942-0140e9cba886"},
+  "cover": {
+    "type": "external",
+    "external": {
+      "url": "$coverImageUrl"
+    }
+  },
+  "properties": {...},
+  "children": [...]
+}
+`
 `
 
 ---
@@ -262,7 +285,8 @@ Remove-Item  -Force -ErrorAction SilentlyContinue
 
 ## 五、完整流程脚本模板
 
-参见 [references/notion-schema.md](references/notion-schema.md) 中的完整 JSON 示例。
+参见 
+[references/notion-schema.md](references/notion-schema.md) 中的完整 JSON 示例。
 
 ---
 
@@ -287,7 +311,9 @@ Remove-Item  -Force -ErrorAction SilentlyContinue
 
 ## 二、改写文章
 
-写作风格和排版规范详见 [references/writing-style.md](references/writing-style.md) 和 [references/blog-writing-prompt.md](references/blog-writing-prompt.md)。
+写作风格和排版规范详见 
+[references/writing-style.md](references/writing-style.md) 和 
+[references/blog-writing-prompt.md](references/blog-writing-prompt.md)。
 
 ### 核心原则
 
@@ -362,6 +388,7 @@ if (.StatusCode -ne 200) { throw "图片不可访问: " }
 
 1. **双斜杠问题**：$result[0].src 返回的路径以 / 开头（如 /file/xxx.png），拼接 URL 时必须去掉开头的 /，否则变成 https://likunqi.top//file/xxx.png，图片无法加载
 2. **上传后替换**：文章中的所有图片引用替换为上传后的最终 URL
+3. **封面图**：第一张图片的上传 URL 要单独保存为 $coverImageUrl，后续用作 Notion 页面封面（cover）
 
 ---
 
@@ -452,6 +479,26 @@ Notion API 单次最多创建 100 个 children blocks。发布前检查 blocks �
 
 `powershell
 .UploadData("https://api.notion.com/v1/blocks//children", "PATCH", )
+
+### 4.4 设置封面图
+
+Notion 页面支持设置封面图（cover），在创建页面时直接将第一张内容图片设为封面：
+
+在 page 创建请求的顶层添加 cover 字段：
+
+`json
+{
+  "parent": {"database_id": "34c6a5fa-4984-825b-a942-0140e9cba886"},
+  "cover": {
+    "type": "external",
+    "external": {
+      "url": "$coverImageUrl"
+    }
+  },
+  "properties": {...},
+  "children": [...]
+}
+`
 `
 
 ---
@@ -483,7 +530,8 @@ Remove-Item  -Force -ErrorAction SilentlyContinue
 
 ## 五、完整流程脚本模板
 
-参见 [references/notion-schema.md](references/notion-schema.md) 中的完整 JSON 示例。
+参见 
+[references/notion-schema.md](references/notion-schema.md) 中的完整 JSON 示例。
 
 ---
 
@@ -496,3 +544,4 @@ Remove-Item  -Force -ErrorAction SilentlyContinue
 | 图文分离 | 说明文字是独立 paragraph | 移到 image.caption 字段 |
 | Notion 400 错误 | API 版本不对 / JSON 格式错误 | 检查 Notion-Version: 2022-06-28 |
 | Callout 不渲染 | callout 块格式不对 | 检查 rich_text 和 icon 字段 |
+| 封面图不显示 | 创建 page 时未添加 cover 字段或 URL 不对 | 在请求顶层添加 cover 字段，使用第一张图片的图床 URL |
