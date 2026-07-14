@@ -147,30 +147,11 @@ if (.StatusCode -ne 200) { throw "图片不可访问: " }
 
 ### 3.4 无图片时的封面图
 
-如果文章中没有可提取的内容图片，使用 `random-cover.js` 生成一张封面图并上传到图床：
+如果文章中没有可提取的内容图片，调用 beauty-image-proxy API 获取一张随机图片并自动上传到图床：
 
 `powershell
-# 1. 生成 SVG 封面图，脚本输出文件路径
-$coverSvgFile = node .\references\random-cover.js
-
-# 2. 上传到图床（与上传普通图片方法一致）
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$imageBytes = [System.IO.File]::ReadAllBytes($coverSvgFile)
-$boundary = "----" + [Guid]::NewGuid().ToString("N")
-$headerBytes = [System.Text.Encoding]::ASCII.GetBytes("--$boundary`r`nContent-Disposition: form-data; name=`"file`"; filename=`"cover.svg`"`r`nContent-Type: image/svg+xml`r`n`r`n")
-$footerBytes = [System.Text.Encoding]::ASCII.GetBytes("`r`n--$boundary--`r`n")
-$body = New-Object System.Collections.Generic.List[byte]
-$body.AddRange($headerBytes); $body.AddRange($imageBytes); $body.AddRange($footerBytes)
-$wc = New-Object System.Net.WebClient
-$wc.Headers.Add("Content-Type", "multipart/form-data; boundary=$boundary")
-$responseBytes = $wc.UploadData("https://likunqi.top/upload", "POST", $body.ToArray())
-$result = [System.Text.Encoding]::UTF8.GetString($responseBytes) | ConvertFrom-Json
-$src = $result[0].src; if ($src.StartsWith('/')) { $src = $src.Substring(1) }
-$coverImageUrl = "https://likunqi.top/$src"
-
-# 3. 验证封面图可访问
-$req = [System.Net.WebRequest]::Create($coverImageUrl); $req.Method = "HEAD"
-$resp = $req.GetResponse(); if ($resp.StatusCode -ne 200) { throw "封面图不可访问" }; $resp.Close()
+# 调用 beauty-image-proxy，自动上传到图床并返回已上传的 URL
+$coverImageUrl = node .\references\random-cover.js
 `
 
 ---
@@ -420,30 +401,11 @@ if (.StatusCode -ne 200) { throw "图片不可访问: " }
 
 ### 3.4 无图片时的封面图
 
-如果文章中没有可提取的内容图片，使用 random-cover.js 生成一张封面图并上传到图床：
+如果文章中没有可提取的内容图片，调用 beauty-image-proxy API 获取一张随机图片并自动上传到图床：
 
 `powershell
-# 1. 生成 SVG 封面图，脚本输出文件路径
-$coverSvgFile = node .\references\random-cover.js
-
-# 2. 上传到图床（与上传普通图片方法一致）
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$imageBytes = [System.IO.File]::ReadAllBytes($coverSvgFile)
-$boundary = "----" + [Guid]::NewGuid().ToString("N")
-$headerBytes = [System.Text.Encoding]::ASCII.GetBytes("--$boundary`r`nContent-Disposition: form-data; name=`"file`"; filename=`"cover.svg`"`r`nContent-Type: image/svg+xml`r`n`r`n")
-$footerBytes = [System.Text.Encoding]::ASCII.GetBytes("`r`n--$boundary--`r`n")
-$body = New-Object System.Collections.Generic.List[byte]
-$body.AddRange($headerBytes); $body.AddRange($imageBytes); $body.AddRange($footerBytes)
-$wc = New-Object System.Net.WebClient
-$wc.Headers.Add("Content-Type", "multipart/form-data; boundary=$boundary")
-$responseBytes = $wc.UploadData("https://likunqi.top/upload", "POST", $body.ToArray())
-$result = [System.Text.Encoding]::UTF8.GetString($responseBytes) | ConvertFrom-Json
-$src = $result[0].src; if ($src.StartsWith("/")) { $src = $src.Substring(1) }
-$coverImageUrl = "https://likunqi.top/$src"
-
-# 3. 验证封面图可访问
-$req = [System.Net.WebRequest]::Create($coverImageUrl); $req.Method = "HEAD"
-$resp = $req.GetResponse(); if ($resp.StatusCode -ne 200) { throw "封面图不可访问" }; $resp.Close()
+# 调用 beauty-image-proxy，自动上传到图床并返回已上传的 URL
+$coverImageUrl = node .\references\random-cover.js
 `
 
 
