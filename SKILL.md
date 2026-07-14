@@ -33,9 +33,7 @@ description: "将文章或网页链接改写为技术博客，自动上传图片
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
  = New-Object System.Net.WebClient
 .Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
----
-name: blog-from-article
-description: "将文章或网页链接改写为技术博客，自动上传图片到图床并同步到 Notion 博客数据库。触发词：改写文章/发布博客/整理成博客/转成博客发到Notion。适用于 GitHub README、项目文档、教程、网页内容等。注意改写流程涉及写作风格、图片处理、Notion API 编码三大块，详细步骤见 SKILL.md 正文。"
+`
 ---
 
 # blog-from-article
