@@ -1,4 +1,4 @@
----
+﻿---
 
 ## Children Block 类型速查
 
@@ -80,7 +80,7 @@ PowerShell 的 Invoke-RestMethod 发送含中文的 JSON 时**会乱码**。以�
 $utf8Body = [System.Text.Encoding]::UTF8.GetBytes($jsonString)
 $web = New-Object System.Net.WebClient
 $web.Headers.Add("Authorization", "Bearer $env:NOTION_API_TOKEN")
-$web.Headers.Add("Notion-Version", "2025-09-03")
+$web.Headers.Add("Notion-Version", "2022-06-28")
 $web.Headers.Add("Content-Type", "application/json; charset=utf-8")
 $responseBytes = $web.UploadData("https://api.notion.com/v1/pages", "POST", $utf8Body)
 $result = [System.Text.Encoding]::UTF8.GetString($responseBytes) | ConvertFrom-Json

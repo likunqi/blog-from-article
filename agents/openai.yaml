@@ -1,3 +1,10 @@
-display_name: 文章改写发布器
+﻿display_name: 文章改写发布器
 short_description: 将文章/网页链接改写为博客，自动上传图片到图床并同步到Notion博客数据库
-default_prompt: 帮我把这篇文章改写为博客并发布到Notion
+default_prompt: >
+  帮我把这篇文章改写为技术博客并发布到Notion。
+  要求：
+  - Callout（💡 观点 / ⚠️ 避坑 / 📌 归纳 / 🔧 实操）前置，正文跟在后面
+  - 面向中文开发者，术语必须解释
+  - 必须有配图，文字与截图交替出现
+  - 段落控制在3-5行，2500字以内
+  - GitHub 开源项目文末注明原作者和链接
