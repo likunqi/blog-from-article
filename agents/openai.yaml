@@ -1,0 +1,3 @@
+display_name: 文章改写发布器
+short_description: 将文章/网页链接改写为博客，自动上传图片到图床并同步到Notion博客数据库
+default_prompt: 帮我把这篇文章改写为博客并发布到Notion

@@ -1,0 +1,14 @@
+﻿# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Temp files
+temp/
+*.log
+cache_*.html
+
+# Credentials
+.env
+*.token
