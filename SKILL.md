@@ -26,39 +26,6 @@ description: "将文章或网页链接改写为技术博客，自动上传图片
 | 本地文件 | 直接读取 |
 
 如果是 GitHub README，注意 README 中的图片链接通常是相对路径，需要解析为完整 URL（https://raw.githubusercontent.com/{owner}/{repo}/main/{path}）再下载上传。
-### URL 获取失败降级
-如果 agent-browser 和 web-search 都无法拉取 URL 内容，使用 PowerShell 直接 GET：
-
-`powershell
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
- = New-Object System.Net.WebClient
-.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
-`
----
-
-# blog-from-article
-
-将任意文章/README/网页内容改写为面向中文开发者的技术博客，自动上传图片到自建图床（likunqi.top），同步到 NotionNext 博客数据库。
-
----
-
-## 工作流概览
-
-`
-获取源 → 改写 → 处理图片 → 发布到 Notion
-`
-
----
-
-## 一、获取文章源
-
-| 输入形式 | 方法 |
-|----------|------|
-| 直接文本 | 直接使用 |
-| URL / GitHub 链接 | 用 web-search 或 agent-browser skill 拉取内容 |
-| 本地文件 | 直接读取 |
-
-如果是 GitHub README，注意 README 中的图片链接通常是相对路径，需要解析为完整 URL（https://raw.githubusercontent.com/{owner}/{repo}/main/{path}）再下载上传。
 
 ---
 
