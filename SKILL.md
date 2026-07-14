@@ -1,4 +1,4 @@
-﻿---
+---
 name: blog-from-article
 description: "将文章或网页链接改写为技术博客，自动上传图片到图床并同步到 Notion 博客数据库。触发词：改写文章/发布博客/整理成博客/转成博客发到Notion。适用于 GitHub README、项目文档、教程、网页内容等。注意改写流程涉及写作风格、图片处理、Notion API 编码三大块，详细步骤见 SKILL.md 正文。"
 ---
@@ -222,7 +222,7 @@ PowerShell 默认的 Invoke-RestMethod 发送含中文的 JSON body 时**会乱�
  = [System.Text.Encoding]::UTF8.GetString() | ConvertFrom-Json
 `
 
-或者用 Node.js REPL 构造 JSON，用 s.writeFileSync 写到文件，再用 PowerShell 读取发送。
+或者用 Node.js REPL 构造 JSON，用 fs.writeFileSync 写到文件，再用 PowerShell 读取发送。
 
 ### Block 数量校验
 Notion API 单次最多创建 100 个 children blocks。发布前检查 blocks 数组长度：
@@ -443,7 +443,7 @@ PowerShell 默认的 Invoke-RestMethod 发送含中文的 JSON body 时**会乱�
  = [System.Text.Encoding]::UTF8.GetString() | ConvertFrom-Json
 `
 
-或者用 Node.js REPL 构造 JSON，用 s.writeFileSync 写到文件，再用 PowerShell 读取发送。
+或者用 Node.js REPL 构造 JSON，用 fs.writeFileSync 写到文件，再用 PowerShell 读取发送。
 
 ### Block 数量校验
 Notion API 单次最多创建 100 个 children blocks。发布前检查 blocks 数组长度：
